@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/margin_small">
+
+        <ImageButton
+            android:id="@+id/back_button"
+            android:layout_width="@dimen/back_button_size"
+            android:layout_height="@dimen/back_button_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            app:tint="?attr/colorOnSurface" />
+
+        <TextView
+            style="@style/TextStyle.YS.Regular.16"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/margin_small"
+            android:text="@string/settings"
+            android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/horizontal_margin">
+
+        <TextView
+            style="@style/TextStyle.YS.Regular.16"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|center_vertical"
+            android:text="@string/dark_theme"
+            android:textColor="?attr/colorOnSurface" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/theme_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            app:thumbTint="@color/yp_blue"
+            app:trackTint="@color/yp_gray" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/share_button"
+        style="@style/TextStyle.YS.Regular.16"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="start|center_vertical"
+        android:padding="@dimen/settings_item_padding"
+        android:text="@string/share_app"
+        android:textColor="?attr/colorOnSurface"
+        app:drawableEndCompat="@drawable/ic_share"
+        app:drawableTint="@color/yp_gray" />
+
+    <TextView
+        android:id="@+id/support_button"
+        style="@style/TextStyle.YS.Regular.16"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="start|center_vertical"
+        android:padding="@dimen/settings_item_padding"
+        android:text="@string/support"
+        android:textColor="?attr/colorOnSurface"
+        app:drawableEndCompat="@drawable/ic_support"
+        app:drawableTint="@color/yp_gray" />
+
+    <TextView
+        android:id="@+id/agreement_button"
+        style="@style/TextStyle.YS.Regular.16"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="start|center_vertical"
+        android:padding="@dimen/settings_item_padding"
+        android:text="@string/user_agreement"
+        android:textColor="?attr/colorOnSurface"
+        app:drawableEndCompat="@drawable/ic_arrow_forward"
+        app:drawableTint="@color/yp_gray" />
+
+</LinearLayout>
