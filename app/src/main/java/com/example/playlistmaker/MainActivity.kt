@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -18,19 +17,20 @@ class MainActivity : AppCompatActivity() {
 
         val searchButtonClickListener: View.OnClickListener = object : View.OnClickListener {
             override fun onClick(v: View?) {
-                Toast.makeText(this@MainActivity, "Анонимный класс", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this@MainActivity, SearchActivity::class.java)
+                startActivity(intent)
             }
         }
         searchButton.setOnClickListener(searchButtonClickListener)
 
         mediaLibraryButton.setOnClickListener {
-            Toast.makeText(this@MainActivity, "Лямбда", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, MediaActivity::class.java)
+            startActivity(intent)
         }
 
         settingsButton.setOnClickListener {
-            Toast.makeText(this@MainActivity, "Лямбда два", Toast.LENGTH_SHORT).show()
-            val settingsIntent = Intent(this, SettingsActivity::class.java)
-            startActivity(settingsIntent)
+            val intent = Intent(this, SettingsActivity::class.java)
+            startActivity(intent)
         }
     }
 }
