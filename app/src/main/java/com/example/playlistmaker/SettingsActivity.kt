@@ -1,11 +1,11 @@
 package com.example.playlistmaker
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 
 class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +28,7 @@ class SettingsActivity : AppCompatActivity() {
         val supportButton = findViewById<TextView>(R.id.support_button)
         supportButton.setOnClickListener {
             val supportIntent = Intent(Intent.ACTION_SENDTO)
-            supportIntent.data = Uri.parse("mailto:")
+            supportIntent.data = "mailto:".toUri()
             supportIntent.putExtra(Intent.EXTRA_EMAIL, arrayOf(getString(R.string.support_email)))
             supportIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.support_subject))
             supportIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.support_message))
@@ -38,7 +38,7 @@ class SettingsActivity : AppCompatActivity() {
         val agreementButton = findViewById<TextView>(R.id.agreement_button)
         agreementButton.setOnClickListener {
             val agreementIntent = Intent(Intent.ACTION_VIEW)
-            agreementIntent.data = Uri.parse(getString(R.string.agreement_link))
+            agreementIntent.data = getString(R.string.agreement_link).toUri()
             startActivity(agreementIntent)
         }
     }
