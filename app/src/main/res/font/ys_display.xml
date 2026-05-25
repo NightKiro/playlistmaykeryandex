@@ -1,8 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <font-family xmlns:app="http://schemas.android.com/apk/res-auto">
-    <!-- Replace with actual font files when available -->
-    <!-- <font
-        app:font="@font/ys_display_regular"
-        app:fontStyle="normal"
-        app:fontWeight="400" /> -->
 </font-family>

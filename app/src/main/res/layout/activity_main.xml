@@ -12,7 +12,6 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Заголовок -->
         <TextView
             android:id="@+id/panel_header"
             android:layout_width="match_parent"
@@ -24,7 +23,6 @@
             android:textSize="@dimen/text_size_large"
             android:textStyle="bold" />
 
-        <!-- Кнопка Поиск -->
         <Button
             android:id="@+id/search_button"
             style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
@@ -46,7 +44,6 @@
             app:iconSize="@dimen/main_button_icon_size"
             app:iconTint="@color/yp_black" />
 
-        <!-- Кнопка Медиатека -->
         <Button
             android:id="@+id/media_library_button"
             style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
@@ -68,7 +65,6 @@
             app:iconSize="@dimen/main_button_icon_size"
             app:iconTint="@color/yp_black" />
 
-        <!-- Кнопка Настройки -->
         <Button
             android:id="@+id/settings_button"
             style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
