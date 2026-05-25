@@ -1,13 +1,30 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.detekt)
+}
+
+detekt {
+    toolVersion = libs.versions.detekt.get()
+    buildUponDefaultConfig = true
+    allRules = false
+    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+    autoCorrect = true
+}
+
+tasks.register("runLint") {
+    group = "verification"
+    dependsOn("lintFix")
+}
+
+tasks.register("fullAnalysis") {
+    group = "verification"
+    dependsOn("detekt", "runLint")
 }
 
 android {
     namespace = "com.example.playlistmaker"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.playlistmaker"
@@ -38,6 +55,10 @@ android {
 }
 
 dependencies {
+    configurations.getByName("detektPlugins").dependencies.add(
+        project.dependencies.create("io.gitlab.arturbosch.detekt:detekt-formatting:${libs.versions.detekt.get()}")
+    )
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
